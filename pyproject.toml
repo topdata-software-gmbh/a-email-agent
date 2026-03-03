@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-email-agent"
+version = "0.1.0"
+description = "A Mini AI Email Agent that classifies critical emails and sends Slack notifications"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    { name = "AI Email Agent Team", email = "agent@example.com" },
+]
+dependencies = [
+    "typer[all]>=0.9.0",
+    "rich>=13.7.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "imaplib2>=3.6",
+    "email-validator>=2.0.0",
+]
+
+[project.scripts]
+ai-email-agent = "ai_email_agent.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.0.0",
+    "mypy>=1.8.0",
+    "ruff>=0.3.0",
+    "respx>=0.21.0",
+]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+strict = true
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-v --tb=short"
